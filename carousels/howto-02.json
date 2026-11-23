@@ -1,0 +1,10 @@
+{"id": "howto-02", "slides": [
+ {"kind": "cover", "kicker": "PICK YOUR LAYOUT", "title": "Where does your face go?", "sub": "6 layouts. One swipe each."},
+ {"kind": "step", "n": 1, "title": "Split", "text": "Webcam on top, gameplay below. You and the game, both in frame.", "visual": "split"},
+ {"kind": "step", "n": 2, "title": "Bubble", "text": "Gameplay fills the screen. Your face sits in a round bubble with a yellow ring.", "visual": "bubble"},
+ {"kind": "step", "n": 3, "title": "Reaction", "text": "Split, until the big reaction. Then your face takes the whole screen for a moment.", "visual": "reaction"},
+ {"kind": "step", "n": 4, "title": "Fill", "text": "Gameplay fills the screen and follows the action. Works with no webcam too.", "visual": "fill"},
+ {"kind": "step", "n": 5, "title": "Fit", "text": "The whole gameplay picture, nothing cut off, over a blurred copy.", "visual": "fit"},
+ {"kind": "step", "n": 6, "title": "Auto", "text": "Not sure? Start here. Webcam on top if your video has one, the whole gameplay if not.", "visual": "auto"},
+ {"kind": "cta", "title": "Try it free for 3 days.", "sub": "Link in bio. Windows 10 & 11."}
+]}

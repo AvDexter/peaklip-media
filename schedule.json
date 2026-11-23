@@ -835,6 +835,22 @@
       "caption": "3 hours of stream. 5 clips. Here's the whole process:\n\n1. Import your stream\n2. Peaklip finds the moments and rates them\n3. Pick a caption style and layout\n4. Check each clip and approve it\n5. Post to YouTube, Instagram and TikTok\n\nNothing goes out until you approve it. Try it free for 3 days, link in bio.\n\n#streamer #twitchstreamer #gamingclips #contentcreator #shorts",
       "post_at": "2026-11-19T20:25:00+03:00",
       "approved": true
+    },
+    {
+      "id": "carousel-howto-02",
+      "images": [
+        "images/howto-02/1.jpg",
+        "images/howto-02/2.jpg",
+        "images/howto-02/3.jpg",
+        "images/howto-02/4.jpg",
+        "images/howto-02/5.jpg",
+        "images/howto-02/6.jpg",
+        "images/howto-02/7.jpg",
+        "images/howto-02/8.jpg"
+      ],
+      "caption": "Where does your face go in a vertical clip? All 6 layouts, and what each one is for:\n\n1. Split: webcam on top, gameplay below\n2. Bubble: your face in a round bubble over the game\n3. Reaction: split, then your face fills the screen at the big reaction\n4. Fill: gameplay fills the screen and follows the action\n5. Fit: the whole picture, nothing cut off\n6. Auto: webcam on top if you have one, the whole gameplay if not\n\nNo webcam? Split, Bubble and Reaction switch off. You pick a layout before your clips are made, and you can change it on any single clip.\n\nTry it free for 3 days, link in bio.\n\n#streamer #twitchstreamer #gamingclips #contentcreator",
+      "post_at": "2026-11-23T17:30:00+03:00",
+      "approved": true
     }
   ],
   "max_per_day": 20

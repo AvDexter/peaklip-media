@@ -6,7 +6,7 @@ tools/make_carousel.py). Facts only from the project brief; no invented numbers,
 Mark each topic done here when its post is queued.
 
 - [x] howto-01 — Turn a 3-hour stream into clips in 5 steps (posted 19 Nov)
-- [ ] howto-02 — Pick the right layout (Auto, Split, Bubble, Reaction, Fill, Fit: what each is for)
+- [x] howto-02 — Pick the right layout (Auto, Split, Bubble, Reaction, Fill, Fit: what each is for) (queued 23 Nov, posts 23 Nov 17:30)
 - [ ] howto-03 — Captions that follow who's talking (a colour per voice, words appear exactly when said)
 - [ ] howto-04 — Post while Peaklip is closed (scheduled posts to YouTube, Instagram and TikTok; PC must be on or asleep)
 - [ ] howto-05 — What makes a clip worth posting (something happens + you react; Smart picks rate Great / Good)

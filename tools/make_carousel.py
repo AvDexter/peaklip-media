@@ -4,7 +4,7 @@
 
 Spec: {"id": "howto-01", "slides": [
   {"kind": "cover", "kicker": "HOW TO", "title": "3 hours of stream. 5 clips.", "sub": "The whole process, in 5 steps."},
-  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post"},
+  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post|split|bubble|reaction|fill|fit|auto"},
   {"kind": "cta", "title": "Try it free for 3 days.", "sub": "Link in bio."}]}
 Look: dark #0E0E12 / paper #F2F0EB, yellow #FFC94A, Poppins + Montserrat Black. Every slide carries "swipe" and a page count.
 """
@@ -49,6 +49,24 @@ CSS = f"""{FACES}
 .bar b{{position:absolute;top:-6px;height:26px;border-radius:7px;background:{YEL}}}
 .clip{{width:150px;height:260px;border-radius:22px;background:linear-gradient(160deg,#2a2a34,#14141a);border:3px solid #2e2e38;position:relative}}
 .clip.on{{border-color:{YEL}}} .clip:after{{content:"";position:absolute;left:18px;right:18px;bottom:30px;height:12px;border-radius:6px;background:{PAPER};opacity:.85}}
+.vis.lay{{height:390px}}
+.ph{{width:190px;height:338px;flex:none;border-radius:30px;border:4px solid #2e2e38;overflow:hidden;position:relative;background:#14141a}}
+.ph.on{{border-color:{YEL}}}
+.wide{{width:286px;height:161px;flex:none;border-radius:20px;border:4px solid #2e2e38;overflow:hidden;position:relative}}
+.wide.on{{border-color:{YEL}}}
+.crop{{position:absolute;top:0;bottom:0;left:146px;width:86px;border:4px solid {YEL};border-radius:12px;background:rgba(255,201,74,.14)}}
+.gm{{background:radial-gradient(circle at var(--dx,68%) 42%,rgba(255,201,74,.6) 0 18px,transparent 19px),linear-gradient(160deg,#3a3a48,#16161c)}}
+.blr{{background:radial-gradient(circle at 68% 42%,rgba(255,201,74,.3),transparent 62%),linear-gradient(160deg,#2c2c38,#1a1a22)}}
+.cm{{background:{PAPER};position:relative;overflow:hidden}}
+.cm:before{{content:"";position:absolute;left:50%;top:20%;width:34%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#8f8a80}}
+.cm:after{{content:"";position:absolute;left:50%;top:58%;width:64%;height:70%;transform:translateX(-50%);border-radius:50% 50% 0 0;background:#8f8a80}}
+.cm.full:before{{width:46%;top:24%}} .cm.full:after{{width:88%;top:62%}}
+.bub{{position:absolute;left:16px;top:28px;width:76px;height:76px;border-radius:50%;border:6px solid {YEL}}}
+.inset{{position:absolute;left:10px;bottom:10px;width:54px;height:54px;border-radius:12px}}
+.arr{{font-size:64px;font-weight:700;line-height:1}}
+.lab{{font-size:28px;font-weight:600;line-height:1.2;opacity:.75;text-align:center}}
+.col{{display:flex;flex-direction:column;align-items:center;gap:10px}}
+.paper .ph,.paper .wide{{box-shadow:0 14px 30px rgba(14,14,18,.22)}}
 """
 
 def visual(key):
@@ -66,7 +84,32 @@ def visual(key):
         <div class=bar style="margin-top:26px"><b style="left:18%;width:30%"></b></div></div>"""
     if key == "post":
         return "<div class=row style='gap:22px'>" + "".join(f"<div class=card style='font-size:34px;padding:30px 36px'>{n}</div>" for n in ("YouTube", "Instagram", "TikTok")) + "</div>"
+    if key in LAYOUT_VISUALS:
+        return LAYOUT_VISUALS[key]()
     return ""
+
+# Layout slides: a wide stream picture (with a webcam in the corner) turning into a tall 9:16 frame.
+ARR = "<div class=arr>&rarr;</div>"
+def _wide(crop=False, on=False):
+    return (f"<div class='wide gm{' on' if on else ''}'><div class='inset cm'></div>"
+            f"{'<div class=crop></div>' if crop else ''}</div>")
+def _ph(inner, on=False):
+    return f"<div class='ph{' on' if on else ''}'>{inner}</div>"
+SPLIT = "<div class=cm style='height:40%'></div><div class=gm style='height:60%'></div>"
+FIT = ("<div class=blr style='height:100%'></div><div class=gm style='position:absolute;left:0;right:0;top:34%;height:32%'>"
+       "<div class='inset cm' style='width:28px;height:28px;border-radius:7px;left:7px;bottom:7px'></div></div>")
+def _row(*parts):
+    return "<div class=row style='gap:26px'>" + "".join(parts) + "</div>"
+LAYOUT_VISUALS = {
+    "split": lambda: _row(_wide(), ARR, _ph(SPLIT)),
+    "bubble": lambda: _row(_wide(), ARR, _ph("<div class=gm style='height:100%'></div><div class='bub cm'></div>")),
+    "reaction": lambda: _row(_ph(SPLIT), ARR, _ph("<div class='cm full' style='height:100%'></div>", on=True)),
+    "fill": lambda: _row(_wide(crop=True), ARR, _ph("<div class=gm style='height:100%;--dx:50%'></div>")),
+    "fit": lambda: _row(_wide(on=True), ARR, _ph(FIT)),
+    "auto": lambda: ("<div class=row style='gap:44px;align-items:flex-start'>"
+                     f"<div class=col>{_ph(SPLIT)}<div class=lab>has a webcam</div></div>"
+                     f"<div class=col>{_ph(FIT)}<div class=lab>no webcam</div></div></div>"),
+}
 
 def slide(i, n, s):
     dots = "<div class=dots>" + "".join(f"<i class='{'on' if k == i else ''}'></i>" for k in range(n)) + "</div>"
@@ -80,7 +123,7 @@ def slide(i, n, s):
         cls = "dark"
     elif k == "step":
         body = (f"<div class=body><div class=num>{s['n']}</div><div class=big style='font-size:96px'>{s['title']}</div>"
-                f"<div class=txt>{s['text']}</div><div class=vis>{visual(s.get('visual', ''))}</div></div>")
+                f"<div class=txt>{s['text']}</div><div class='vis{' lay' if s.get('visual') in LAYOUT_VISUALS else ''}'>{visual(s.get('visual', ''))}</div></div>")
         cls = "paper" if s["n"] % 2 else "dark"
     else:
         body = (f"<div class=body><div class=big style='font-size:128px'>{s['title']}</div><div class=txt style='font-weight:600'>{s.get('sub', '')}</div></div>")
