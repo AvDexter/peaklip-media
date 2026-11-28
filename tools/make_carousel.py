@@ -4,7 +4,7 @@
 
 Spec: {"id": "howto-01", "slides": [
   {"kind": "cover", "kicker": "HOW TO", "title": "3 hours of stream. 5 clips.", "sub": "The whole process, in 5 steps."},
-  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post|split|bubble|reaction|fill|fit|auto"},
+  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post|split|bubble|reaction|fill|fit|auto|voices|talk|switch|words|voicefix"},
   {"kind": "cta", "title": "Try it free for 3 days.", "sub": "Link in bio."}]}
 Look: dark #0E0E12 / paper #F2F0EB, yellow #FFC94A, Poppins + Montserrat Black. Every slide carries "swipe" and a page count.
 """
@@ -23,6 +23,7 @@ FACES = "".join(f"@font-face{{font-family:Poppins;font-weight:{w};src:url('file:
     f"@font-face{{font-family:Montserrat;font-weight:900;src:url('file://{F}/montserrat-latin-900-normal.woff2')}}"
 INK, PAPER, YEL = "#0E0E12", "#F2F0EB", "#FFC94A"
 CARD = "#18181E"
+VOICE2, SPOKEN = "#5CE1FF", "#FFD400"     # the app's second-voice and spoken-word colours (Classic style)
 
 CSS = f"""{FACES}
 *{{box-sizing:border-box}} body{{margin:0}}
@@ -67,6 +68,12 @@ CSS = f"""{FACES}
 .lab{{font-size:28px;font-weight:600;line-height:1.2;opacity:.75;text-align:center}}
 .col{{display:flex;flex-direction:column;align-items:center;gap:10px}}
 .paper .ph,.paper .wide{{box-shadow:0 14px 30px rgba(14,14,18,.22)}}
+.frm{{width:100%;height:232px;border-radius:28px;background:linear-gradient(160deg,#3a3a48,#16161c);display:flex;align-items:flex-end;justify-content:center;padding-bottom:36px}}
+.paper .frm{{box-shadow:0 14px 30px rgba(14,14,18,.22)}}
+.cap{{font-family:Montserrat;font-weight:900;font-size:46px;line-height:1.1;color:#fff;white-space:nowrap;-webkit-text-stroke:9px #000;paint-order:stroke fill}}
+.cap.v2{{color:{VOICE2}}} .cap em{{font-style:normal;color:{SPOKEN}}}
+.who{{width:250px;flex:none}} .trk{{flex:1;height:30px}} .trk b{{display:block;height:30px;border-radius:15px}}
+.cell{{border:3px solid #3a3a44;border-radius:14px;padding:8px 18px;width:270px;flex:none;white-space:nowrap}}
 """
 
 def visual(key):
@@ -86,7 +93,45 @@ def visual(key):
         return "<div class=row style='gap:22px'>" + "".join(f"<div class=card style='font-size:34px;padding:30px 36px'>{n}</div>" for n in ("YouTube", "Instagram", "TikTok")) + "</div>"
     if key in LAYOUT_VISUALS:
         return LAYOUT_VISUALS[key]()
+    if key in CAPTION_VISUALS:
+        return CAPTION_VISUALS[key]()
     return ""
+
+# Caption slides: captions as they look on a clip, and where the voice of a line is changed.
+def _frame(text, who):
+    return f"<div class=col style='flex:1'><div class=frm>{text}</div><div class=lab>{who}</div></div>"
+def _talk():
+    rows = "".join(f"<div class=row style='padding:22px 0'><span class=who style='color:{c}'>{w}</span>"
+                   f"<div class=trk><b style='width:{pc}%;background:{c}'></b></div></div>"
+                   for w, c, pc in (("Main voice", "#FFFFFF", 100), ("Voice 2", VOICE2, 30)))
+    return f"<div class=card style='width:100%'>{rows}</div>"
+def _switch():
+    lines = "".join(f"<div class='cap{v}' style='align-self:{side};padding:14px 24px'>{t}</div>"
+                    for t, v, side in (("watch this", "", "flex-start"), ("behind you!", " v2", "flex-end"),
+                                       ("where?!", "", "flex-start")))
+    return f"<div class=frm style='height:300px;flex-direction:column;justify-content:center;align-items:stretch;padding:0 40px'>{lines}</div>"
+def _words():
+    said = ("that", "was", "close")
+    lines = "".join("<div class=cap style='padding:12px 0'>" +
+                    " ".join(f"<em>{w}</em>" if k == i else w for k, w in enumerate(said)) + "</div>" for i in range(3))
+    return f"<div class=frm style='height:300px;flex-direction:column;justify-content:center;align-items:center;padding:0'>{lines}</div>"
+def _voicefix():
+    def row(t, voice, words, style=""):
+        return (f"<div class=row style='padding:12px 0'><span style='width:100px;flex:none;opacity:.6'>{t}</span>"
+                f"<span class=cell style='{style}'>{voice} &#9662;</span><span style='white-space:nowrap'>{words}</span></div>")
+    head = ("<div class=row style='font-size:24px;opacity:.55;padding-bottom:6px'><span style='width:100px'>Time</span>"
+            "<span style='width:270px'>Voice</span><span>Words</span></div>")
+    return (f"<div class=card style='width:100%'>{head}{row('0:04', 'Main voice', 'watch this')}"
+            f"{row('0:06', 'Voice 2', 'behind you!', f'border-color:{YEL};color:{VOICE2}')}</div>")
+CAPTION_VISUALS = {
+    "voices": lambda: ("<div class=row style='gap:28px;width:100%'>" +
+                       _frame("<div class=cap>watch this</div>", "You") +
+                       _frame("<div class='cap v2'>behind you!</div>", "Your friend") + "</div>"),
+    "talk": _talk,
+    "switch": _switch,
+    "words": _words,
+    "voicefix": _voicefix,
+}
 
 # Layout slides: a wide stream picture (with a webcam in the corner) turning into a tall 9:16 frame.
 ARR = "<div class=arr>&rarr;</div>"

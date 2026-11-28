@@ -1033,6 +1033,21 @@
       "youtube": true,
       "yt_title": "One stream, every feed | Peaklip #shorts",
       "yt_description": "Peaklip turns long streams into vertical clips with animated captions and posts them to YouTube Shorts and Instagram Reels from the app, or TikTok with one paste. Windows 10 & 11, free 3-day trial at peaklip.com."
+    },
+    {
+      "id": "carousel-howto-03",
+      "images": [
+        "images/howto-03/1.jpg",
+        "images/howto-03/2.jpg",
+        "images/howto-03/3.jpg",
+        "images/howto-03/4.jpg",
+        "images/howto-03/5.jpg",
+        "images/howto-03/6.jpg",
+        "images/howto-03/7.jpg"
+      ],
+      "caption": "Your friend lands the joke. Can your viewers tell it wasn't you? Give each voice its own caption colour:\n\n1. A friend or guest gets a new colour\n2. The voice that talks most keeps your style's colour\n3. A new voice starts a new caption\n4. Each word is highlighted as it's said\n5. Wrong voice? Fix it in Edit clip\n\nTry it free for 3 days, link in bio.\n\n#streamer #twitchstreamer #gamingclips #contentcreator #captions",
+      "post_at": "2026-11-28T17:30:00+03:00",
+      "approved": true
     }
   ],
   "max_per_day": 20

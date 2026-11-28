@@ -1,0 +1,9 @@
+{"id": "howto-03", "slides": [
+ {"kind": "cover", "kicker": "CAPTIONS", "title": "Who said that?", "sub": "Two people talk. One caption colour.<br>Your viewer has to guess."},
+ {"kind": "step", "n": 1, "title": "A colour per voice", "text": "A friend on Discord or a guest talks.<br>Their captions get a new colour.<br>It's on by default.", "visual": "voices"},
+ {"kind": "step", "n": 2, "title": "Yours stays put", "text": "Whoever talks most is the main voice.<br>It keeps your caption style's colour.", "visual": "talk"},
+ {"kind": "step", "n": 3, "title": "New voice,<br>new line", "text": "You talk, then they cut in.<br>Their words start a fresh caption.", "visual": "switch"},
+ {"kind": "step", "n": 4, "title": "Words light up", "text": "Each word is highlighted as it's said.<br>A new sentence starts a new caption.", "visual": "words"},
+ {"kind": "step", "n": 5, "title": "Wrong voice?<br>Fix it.", "text": "Say a game character gets a colour.<br>In Edit clip, open Words<br>and pick who said the line.", "visual": "voicefix"},
+ {"kind": "cta", "title": "Try it free for 3 days.", "sub": "Link in bio. Windows 10 & 11."}
+]}
