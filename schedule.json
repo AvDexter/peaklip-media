@@ -1048,6 +1048,13 @@
       "caption": "Your friend lands the joke. Can your viewers tell it wasn't you? Give each voice its own caption colour:\n\n1. A friend or guest gets a new colour\n2. The voice that talks most keeps your style's colour\n3. A new voice starts a new caption\n4. Each word is highlighted as it's said\n5. Wrong voice? Fix it in Edit clip\n\nTry it free for 3 days, link in bio.\n\n#streamer #twitchstreamer #gamingclips #contentcreator #captions",
       "post_at": "2026-11-28T17:30:00+03:00",
       "approved": true
+    },
+    {
+      "id": "story-update-0.30.0",
+      "image": "stories/updates-0.30.0.jpg",
+      "post_at": "2026-11-29T18:52:41+03:00",
+      "approved": true,
+      "story": true
     }
   ],
   "max_per_day": 20
