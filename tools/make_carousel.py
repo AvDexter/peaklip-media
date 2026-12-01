@@ -4,8 +4,8 @@
 
 Spec: {"id": "howto-01", "slides": [
   {"kind": "cover", "kicker": "HOW TO", "title": "3 hours of stream. 5 clips.", "sub": "The whole process, in 5 steps."},
-  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post|split|bubble|reaction|fill|fit|auto|voices|talk|switch|words|voicefix"},
-  {"kind": "cta", "title": "Try it free for 3 days.", "sub": "Link in bio."}]}
+  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post|split|bubble|reaction|fill|fit|auto|voices|talk|switch|words|voicefix|when|background|power|platforms"},
+  {"kind": "cta", "title": "10 free clips, no card.", "sub": "Link in bio."}]}
 Look: dark #0E0E12 / paper #F2F0EB, yellow #FFC94A, Poppins + Montserrat Black. Every slide carries "swipe" and a page count.
 """
 import json
@@ -74,6 +74,10 @@ CSS = f"""{FACES}
 .cap.v2{{color:{VOICE2}}} .cap em{{font-style:normal;color:{SPOKEN}}}
 .who{{width:250px;flex:none}} .trk{{flex:1;height:30px}} .trk b{{display:block;height:30px;border-radius:15px}}
 .cell{{border:3px solid #3a3a44;border-radius:14px;padding:8px 18px;width:270px;flex:none;white-space:nowrap}}
+.tick{{width:40px;height:40px;flex:none;border-radius:10px;background:{YEL};display:flex;align-items:center;justify-content:center}}
+.radio{{width:32px;height:32px;flex:none;border-radius:50%;border:4px solid #6a6a76}} .radio.on{{border:10px solid {YEL}}}
+.tile{{flex:1 1 0;min-width:0;height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px 10px;border:3px solid #2e2e38;white-space:nowrap}}
+.tile.on{{border-color:{YEL}}} .tile small{{font-size:27px;line-height:1.3;font-weight:500;opacity:.7}}
 """
 
 def visual(key):
@@ -95,6 +99,8 @@ def visual(key):
         return LAYOUT_VISUALS[key]()
     if key in CAPTION_VISUALS:
         return CAPTION_VISUALS[key]()
+    if key in SCHEDULE_VISUALS:
+        return SCHEDULE_VISUALS[key]()
     return ""
 
 # Caption slides: captions as they look on a clip, and where the voice of a line is changed.
@@ -132,6 +138,36 @@ CAPTION_VISUALS = {
     "words": _words,
     "voicefix": _voicefix,
 }
+
+# Scheduled-post slides: the publish window's "When", the background run, PC states, who posts where.
+def _icon(path, colour, size):
+    return (f"<svg width={size} height={size} viewBox='0 0 24 24' fill=none stroke='{colour}' stroke-width=3.4 "
+            f"stroke-linecap=round stroke-linejoin=round><path d='{path}'/></svg>")
+CHECK, CROSS = "M5 12.5l4.5 4.5L19 7", "M6 6l12 12M18 6L6 18"
+def _when():
+    tick = f"<span class=tick>{_icon(CHECK, INK, 30)}</span>"
+    return ("<div class=card style='width:100%;padding:30px 34px'>"
+            f"<div class=row style='gap:16px'>{tick}<span style='margin-right:36px'>YouTube Shorts</span>{tick}<span>Instagram Reels</span></div>"
+            "<div class=row style='margin-top:34px;gap:16px;white-space:nowrap'><span class=radio></span>"
+            "<span style='opacity:.6;margin-right:22px'>Now</span><span class='radio on'></span><span>Schedule for</span>"
+            f"<span class=cell style='width:auto;border-color:{YEL}'>04 Dec&nbsp; 18:00</span></div>"
+            "<div style='display:flex;justify-content:flex-end;margin-top:30px'><span class=chip style='font-size:28px;padding:10px 34px'>Schedule</span></div></div>")
+def _background():
+    def tile(head, small, on=False):
+        return f"<div class='card tile{' on' if on else ''}' style='height:200px'><span style='font-size:38px'>{head}</span><small>{small}</small></div>"
+    return ("<div class=row style='gap:18px;width:100%'>" + tile("Closed", "you're away") + ARR +
+            tile(f"<span style='color:{YEL}'>18:00</span>", "uploading", True) + ARR + tile("Closed", "job done") + "</div>")
+def _power():
+    def tile(head, small, ok):
+        mark = _icon(CHECK, YEL, 84) if ok else _icon(CROSS, "#8a8a96", 84)
+        return f"<div class='card tile{' on' if ok else ''}'>{mark}<span style='font-size:38px'>{head}</span><small>{small}</small></div>"
+    return ("<div class=row style='gap:22px;width:100%'>" + tile("On", "posts<br>on time", True) +
+            tile("Asleep", "wakes<br>to post", True) + tile("Shut down", "posts when<br>you're back", False) + "</div>")
+def _platforms():
+    rows = "".join(f"<div class=row style='justify-content:space-between;padding:16px 0'><span>{t}</span><span class='chip{c}'>{v}</span></div>"
+                   for t, v, c in (("YouTube Shorts", "Scheduled", ""), ("Instagram Reels", "Scheduled", ""), ("TikTok", "You post it", " g")))
+    return f"<div class=card style='width:100%'>{rows}</div>"
+SCHEDULE_VISUALS = {"when": _when, "background": _background, "power": _power, "platforms": _platforms}
 
 # Layout slides: a wide stream picture (with a webcam in the corner) turning into a tall 9:16 frame.
 ARR = "<div class=arr>&rarr;</div>"

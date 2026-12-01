@@ -1,0 +1,9 @@
+{"id": "howto-04", "slides": [
+ {"kind": "cover", "kicker": "SCHEDULED POSTS", "title": "Close Peaklip.<br>Your clip<br>still posts.", "sub": "There's one catch. It's your PC."},
+ {"kind": "step", "n": 1, "title": "Approve the clip", "text": "Watch it in Clip Review.<br>Only approved clips can be posted.", "visual": "approve"},
+ {"kind": "step", "n": 2, "title": "Pick the time", "text": "Connect your accounts once.<br>Then hit Publish, choose<br>Schedule for, and set the time.", "visual": "when"},
+ {"kind": "step", "n": 3, "title": "Close Peaklip", "text": "At your time, Windows starts it<br>in the background. No window opens.<br>It uploads, then quits.", "visual": "background"},
+ {"kind": "step", "n": 4, "title": "Don't shut down", "text": "Sleep is fine.<br>Windows can wake your PC.<br>Plug it in. Stay signed in.<br>A locked screen is OK.", "visual": "power"},
+ {"kind": "step", "n": 5, "title": "TikTok?<br>You post it.", "text": "Peaklip copies the caption<br>and opens TikTok Studio.<br>Drag in the video, paste, post.", "visual": "platforms"},
+ {"kind": "cta", "title": "10 free clips, no card.", "sub": "Link in bio. Windows 10 & 11."}
+]}
