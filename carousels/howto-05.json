@@ -1,0 +1,9 @@
+{"id": "howto-05", "slides": [
+ {"kind": "cover", "kicker": "WHAT TO CLIP", "title": "Not every<br>scream is<br>a clip.", "sub": "A good one passes 3 checks."},
+ {"kind": "step", "n": 1, "title": "Something<br>happens", "text": "A jump scare. A death. A fail.<br>A clutch play. A joke that lands.<br>Tension that fizzles out<br>doesn't count.", "visual": "payoff"},
+ {"kind": "step", "n": 2, "title": "You react", "text": "A scream. A jump. A laugh.<br>Hands to your face.<br>Loud game noise doesn't count.<br>Calmly reading a note doesn't either.", "visual": "react"},
+ {"kind": "step", "n": 3, "title": "A stranger<br>gets it", "text": "Picture someone who never<br>watched your stream. If they need<br>the backstory, skip it.", "visual": "alone"},
+ {"kind": "step", "n": 4, "title": "Skip the<br>scrubbing", "text": "Hit Find moments.<br>Smart picks runs those 3 checks<br>and rates the moments.<br>Top picks come from<br>Great and Good.", "visual": "moments"},
+ {"kind": "step", "n": 5, "title": "Disagree?", "text": "Hit Show the other candidates<br>and Pick any moment you like.<br>Thumbs down a dud, and<br>Find again won't pick it.", "visual": "others"},
+ {"kind": "cta", "title": "10 free clips, no card.", "sub": "Link in bio. Windows 10 & 11."}
+]}

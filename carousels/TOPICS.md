@@ -9,6 +9,6 @@ Mark each topic done here when its post is queued.
 - [x] howto-02 — Pick the right layout (Auto, Split, Bubble, Reaction, Fill, Fit: what each is for) (queued 23 Nov, posts 23 Nov 17:30)
 - [x] howto-03 — Captions that follow who's talking (a colour per voice, words appear exactly when said) (queued 28 Nov, posts 28 Nov 17:30)
 - [x] howto-04 — Post while Peaklip is closed (scheduled posts to YouTube Shorts and Instagram Reels; TikTok is posted by hand; PC on or asleep and signed in) (queued 1 Dec, posts 1 Dec 17:30)
-- [ ] howto-05 — What makes a clip worth posting (something happens + you react; Smart picks rate Great / Good)
+- [x] howto-05 — What makes a clip worth posting (something happens + you react; Smart picks rate Great / Good) (queued 4 Dec, posts 4 Dec 17:30)
 - [ ] howto-06 — Your stream stays on your PC (originals untouched, clips need your approval)
 - Then: new topics from the brief's "What's new" lines and features (never repeat; skip anything admin/tester-only).

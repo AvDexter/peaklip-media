@@ -4,7 +4,7 @@
 
 Spec: {"id": "howto-01", "slides": [
   {"kind": "cover", "kicker": "HOW TO", "title": "3 hours of stream. 5 clips.", "sub": "The whole process, in 5 steps."},
-  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post|split|bubble|reaction|fill|fit|auto|voices|talk|switch|words|voicefix|when|background|power|platforms"},
+  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post|split|bubble|reaction|fill|fit|auto|voices|talk|switch|words|voicefix|when|background|power|platforms|payoff|react|alone|others"},
   {"kind": "cta", "title": "10 free clips, no card.", "sub": "Link in bio."}]}
 Look: dark #0E0E12 / paper #F2F0EB, yellow #FFC94A, Poppins + Montserrat Black. Every slide carries "swipe" and a page count.
 """
@@ -101,6 +101,8 @@ def visual(key):
         return CAPTION_VISUALS[key]()
     if key in SCHEDULE_VISUALS:
         return SCHEDULE_VISUALS[key]()
+    if key in PICK_VISUALS:
+        return PICK_VISUALS[key]()
     return ""
 
 # Caption slides: captions as they look on a clip, and where the voice of a line is changed.
@@ -169,6 +171,47 @@ def _platforms():
     return f"<div class=card style='width:100%'>{rows}</div>"
 SCHEDULE_VISUALS = {"when": _when, "background": _background, "power": _power, "platforms": _platforms}
 
+# "Worth posting" slides: tension with and without a payoff, a voice spike, a new viewer, the other candidates.
+THUMB_UP = ("M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8"
+            "a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9z")
+THUMB_DOWN = ("M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.8"
+              "a2 2 0 0 0-1.8 1.1L12 22a3.1 3.1 0 0 1-3-3.9z")
+def _payoff():
+    def tile(small, ok):
+        mark = _icon(CHECK, YEL, 84) if ok else _icon(CROSS, "#8a8a96", 84)
+        return (f"<div class='card tile{' on' if ok else ''}' style='height:270px'>{mark}"
+                f"<span style='font-size:38px'>Sneaking...</span><small>{small}</small></div>")
+    return "<div class=row style='gap:22px;width:100%'>" + tile("then nothing", False) + tile("then a jump scare", True) + "</div>"
+def _react():
+    heights = (16, 24, 18, 30, 22, 14, 26, 20, 34, 24, 18, 28, 22, 40, 96, 150, 128, 162, 112, 70, 38, 24, 30, 18, 22, 16)
+    bars = "".join(f"<i style='display:block;width:18px;height:{h}px;border-radius:9px;background:{YEL if h > 60 else '#4a4a56'}'></i>"
+                   for h in heights)
+    return ("<div class=card style='width:100%;padding:30px 34px'><div class=row style='justify-content:space-between'>"
+            "<span>Your voice</span><span class=chip>Reaction</span></div>"
+            f"<div class=row style='justify-content:space-between;gap:0;height:180px;margin-top:14px'>{bars}</div></div>")
+def _alone():
+    def phone(inner, label, on=False):
+        return f"<div class=col style='width:260px'>{_ph(inner, on)}<div class=lab>{label}</div></div>"
+    def badge(content, bg):
+        return (f"<div style='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:112px;height:112px;"
+                f"border-radius:50%;background:{bg};display:flex;align-items:center;justify-content:center;"
+                f"font-family:Montserrat;font-weight:900;font-size:70px;color:{PAPER}'>{content}</div>")
+    lost = f"<div style='height:100%;opacity:.45'>{SPLIT}</div>" + badge("?", "#3a3a44")
+    clear = SPLIT + badge(_icon(CHECK, INK, 70), YEL)
+    return "<div class=row style='gap:44px;align-items:flex-start'>" + phone(lost, "needs backstory") + phone(clear, "gets it", True) + "</div>"
+def _others():
+    def thumb(path):
+        return ("<span style='width:62px;height:52px;flex:none;border:2px solid #3a3a44;border-radius:14px;display:flex;"
+                f"align-items:center;justify-content:center'><svg width=28 height=28 viewBox='0 0 24 24' fill=none stroke='{PAPER}' "
+                f"stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d='{path}'/></svg></span>")
+    def row(t, verdict):
+        return (f"<div class=row style='padding:14px 0;gap:16px;white-space:nowrap'><span style='width:122px;flex:none'>{t}</span>"
+                f"<span class='chip g'>{verdict}</span><span style='flex:1'></span>{thumb(THUMB_UP)}{thumb(THUMB_DOWN)}"
+                f"<span class=cell style='width:auto;border-color:{YEL};color:{YEL};padding:6px 24px'>Pick</span></div>")
+    return ("<div class=card style='width:100%;padding:26px 34px'><div style='font-size:24px;opacity:.55;padding-bottom:6px'>"
+            f"Other candidates</div>{row('0:27:14', 'Weak')}{row('1:48:02', 'Nothing happens')}</div>")
+PICK_VISUALS = {"payoff": _payoff, "react": _react, "alone": _alone, "others": _others}
+
 # Layout slides: a wide stream picture (with a webcam in the corner) turning into a tall 9:16 frame.
 ARR = "<div class=arr>&rarr;</div>"
 def _wide(crop=False, on=False):
@@ -204,7 +247,7 @@ def slide(i, n, s):
         cls = "dark"
     elif k == "step":
         body = (f"<div class=body><div class=num>{s['n']}</div><div class=big style='font-size:96px'>{s['title']}</div>"
-                f"<div class=txt>{s['text']}</div><div class='vis{' lay' if s.get('visual') in LAYOUT_VISUALS else ''}'>{visual(s.get('visual', ''))}</div></div>")
+                f"<div class=txt>{s['text']}</div><div class='vis{' lay' if s.get('visual') in LAYOUT_VISUALS or s.get('visual') == 'alone' else ''}'>{visual(s.get('visual', ''))}</div></div>")
         cls = "paper" if s["n"] % 2 else "dark"
     else:
         body = (f"<div class=body><div class=big style='font-size:128px'>{s['title']}</div><div class=txt style='font-weight:600'>{s.get('sub', '')}</div></div>")
