@@ -4,7 +4,7 @@
 
 Spec: {"id": "howto-01", "slides": [
   {"kind": "cover", "kicker": "HOW TO", "title": "3 hours of stream. 5 clips.", "sub": "The whole process, in 5 steps."},
-  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post|split|bubble|reaction|fill|fit|auto|voices|talk|switch|words|voicefix|when|background|power|platforms|payoff|react|alone|others"},
+  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post|split|bubble|reaction|fill|fit|auto|voices|talk|switch|words|voicefix|when|background|power|platforms|payoff|react|alone|others|pc|original|bin|frames"},
   {"kind": "cta", "title": "10 free clips, no card.", "sub": "Link in bio."}]}
 Look: dark #0E0E12 / paper #F2F0EB, yellow #FFC94A, Poppins + Montserrat Black. Every slide carries "swipe" and a page count.
 """
@@ -103,6 +103,8 @@ def visual(key):
         return SCHEDULE_VISUALS[key]()
     if key in PICK_VISUALS:
         return PICK_VISUALS[key]()
+    if key in KEEP_VISUALS:
+        return KEEP_VISUALS[key]()
     return ""
 
 # Caption slides: captions as they look on a clip, and where the voice of a line is changed.
@@ -211,6 +213,41 @@ def _others():
     return ("<div class=card style='width:100%;padding:26px 34px'><div style='font-size:24px;opacity:.55;padding-bottom:6px'>"
             f"Other candidates</div>{row('0:27:14', 'Weak')}{row('1:48:02', 'Nothing happens')}</div>")
 PICK_VISUALS = {"payoff": _payoff, "react": _react, "alone": _alone, "others": _others}
+
+# "Your files" slides: the recording stays on the PC, the original is never touched, deletes go to the Recycle Bin,
+# a few small frames get rated (with the Smart picks switch).
+TRASH = "M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"
+def _pc():
+    def line(mark, text, dim=False):
+        bg = "#3a3a44" if dim else YEL
+        colour = PAPER if dim else INK
+        return (f"<div class=row style='margin-top:22px;gap:18px{';opacity:.6' if dim else ''}'>"
+                f"<span class=tick style='background:{bg}'>{_icon(mark, colour, 26)}</span><span>{text}</span></div>")
+    return ("<div class=card style='width:100%;padding:30px 34px'>"
+            "<div class=row style='justify-content:space-between'><span>Friday stream.mp4</span><span class=chip>3:02:41</span></div>"
+            f"{line(CHECK, 'Stays on your PC')}{line(CROSS, 'Whole file uploaded', True)}</div>")
+def _original():
+    clips = "".join("<div class=clip style='width:84px;height:150px;border-radius:14px'></div>" for _ in range(3))
+    return ("<div class=row style='gap:22px;width:100%'>"
+            "<div class=card style='flex:1;padding:30px 30px'><div style='white-space:nowrap'>Friday stream.mp4</div>"
+            "<div style='margin-top:20px'><span class=chip>Untouched</span></div></div>" + ARR +
+            f"<div class=col><div class=row style='gap:12px'>{clips}</div><div class=lab>new clips</div></div></div>")
+def _bin():
+    return ("<div class=row style='gap:22px;width:100%'>"
+            "<div class=card style='flex:1;padding:30px 30px'><div style='white-space:nowrap'>clip-03.mp4</div>"
+            "<div style='margin-top:20px'><span class='chip g'>Deleted</span></div></div>" + ARR +
+            f"<div class='card tile on' style='height:200px;gap:10px'>{_icon(TRASH, YEL, 64)}"
+            "<span style='font-size:34px'>Recycle Bin</span><small>you can restore it</small></div></div>")
+def _frames():
+    shots = "".join(f"<div class='wide gm' style='width:168px;height:96px;border-radius:14px;border-width:3px;--dx:{dx}%'></div>"
+                    for dx in (38, 56, 70))
+    switch = (f"<span style='width:88px;height:48px;border-radius:24px;background:{YEL};position:relative;display:block;flex:none'>"
+              f"<i style='position:absolute;right:5px;top:5px;width:38px;height:38px;border-radius:50%;background:{INK}'></i></span>")
+    return ("<div style='display:flex;flex-direction:column;gap:26px;width:100%'>"
+            f"<div class=row style='gap:18px'>{shots}<span class=lab style='text-align:left;margin-left:6px'>small<br>frames</span></div>"
+            f"<div class=card style='padding:22px 34px'><div class=row style='justify-content:space-between'>"
+            f"<span>Smart picks</span>{switch}</div></div></div>")
+KEEP_VISUALS = {"pc": _pc, "original": _original, "bin": _bin, "frames": _frames}
 
 # Layout slides: a wide stream picture (with a webcam in the corner) turning into a tall 9:16 frame.
 ARR = "<div class=arr>&rarr;</div>"

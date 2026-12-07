@@ -1,0 +1,9 @@
+{"id": "howto-06", "slides": [
+ {"kind": "cover", "kicker": "YOUR FOOTAGE", "title": "Where does<br>your 3-hour<br>VOD go?", "sub": "What Peaklip does with your recording, in 5 steps."},
+ {"kind": "step", "n": 1, "title": "It stays on<br>your PC", "text": "Peaklip never uploads your<br>whole recording.<br>All 3 hours stay with you.", "visual": "pc"},
+ {"kind": "step", "n": 2, "title": "Your original<br>stays untouched", "text": "Clips are new files.<br>Your original recording is never<br>edited or overwritten.", "visual": "original"},
+ {"kind": "step", "n": 3, "title": "Delete isn't<br>forever", "text": "When Peaklip deletes a file,<br>it goes to the Recycle Bin.<br>You can still get it back.", "visual": "bin"},
+ {"kind": "step", "n": 4, "title": "What gets<br>rated", "text": "Smart picks looks at a few small<br>still frames around each moment.<br>Not your video file.<br>Prefer not? Switch it off in Settings.", "visual": "frames"},
+ {"kind": "step", "n": 5, "title": "You approve<br>every clip", "text": "Clips wait in Clip Review.<br>Nothing is posted until<br>you approve it.", "visual": "approve"},
+ {"kind": "cta", "title": "10 free clips, no card.", "sub": "Link in bio. Windows 10 & 11."}
+]}
