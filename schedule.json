@@ -1100,6 +1100,21 @@
       "caption": "Where does your 3-hour VOD go when a clip tool opens it? With Peaklip, here's what happens:\n\n1. It stays on your PC. The whole file is never uploaded\n2. Clips are new files. Your original is never edited or overwritten\n3. When Peaklip deletes a file, it goes to the Recycle Bin\n4. Smart picks rates a few small still frames, not your video. Switch it off in Settings if you prefer\n5. You approve every clip in Clip Review\n\nNothing goes out until you approve it. Try 10 clips free, no card. Link in bio.\n\n#streamer #twitchstreamer #gamingclips #contentcreator #shorts",
       "post_at": "2026-12-07T17:30:00+03:00",
       "approved": true
+    },
+    {
+      "id": "carousel-howto-07",
+      "images": [
+        "images/howto-07/1.jpg",
+        "images/howto-07/2.jpg",
+        "images/howto-07/3.jpg",
+        "images/howto-07/4.jpg",
+        "images/howto-07/5.jpg",
+        "images/howto-07/6.jpg",
+        "images/howto-07/7.jpg"
+      ],
+      "caption": "The scream is perfect. The ramble before it isn't. How to trim a moment before you make the clip:\n\n1. Open the moment's preview\n2. Drag the timeline to the part that gets good\n3. Click Start here, or drag the start handle\n4. Click End here, or drag the end handle\n5. Prefer the keyboard? Space, the arrow keys, [ and ] work too\n\nTry 10 clips free, no card. Link in bio.\n\n#streamer #twitchstreamer #gamingclips #contentcreator #shorts",
+      "post_at": "2026-12-10T17:30:00+03:00",
+      "approved": true
     }
   ],
   "max_per_day": 20

@@ -4,7 +4,7 @@
 
 Spec: {"id": "howto-01", "slides": [
   {"kind": "cover", "kicker": "HOW TO", "title": "3 hours of stream. 5 clips.", "sub": "The whole process, in 5 steps."},
-  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post|split|bubble|reaction|fill|fit|auto|voices|talk|switch|words|voicefix|when|background|power|platforms|payoff|react|alone|others|pc|original|bin|frames"},
+  {"kind": "step", "n": 1, "title": "Import your stream", "text": "…", "visual": "import|moments|look|approve|post|split|bubble|reaction|fill|fit|auto|voices|talk|switch|words|voicefix|when|background|power|platforms|payoff|react|alone|others|pc|original|bin|frames|preview|scrub|start|end|keys"},
   {"kind": "cta", "title": "10 free clips, no card.", "sub": "Link in bio."}]}
 Look: dark #0E0E12 / paper #F2F0EB, yellow #FFC94A, Poppins + Montserrat Black. Every slide carries "swipe" and a page count.
 """
@@ -105,6 +105,8 @@ def visual(key):
         return PICK_VISUALS[key]()
     if key in KEEP_VISUALS:
         return KEEP_VISUALS[key]()
+    if key in TRIM_VISUALS:
+        return TRIM_VISUALS[key]()
     return ""
 
 # Caption slides: captions as they look on a clip, and where the voice of a line is changed.
@@ -248,6 +250,55 @@ def _frames():
             f"<div class=card style='padding:22px 34px'><div class=row style='justify-content:space-between'>"
             f"<span>Smart picks</span>{switch}</div></div></div>")
 KEEP_VISUALS = {"pc": _pc, "original": _original, "bin": _bin, "frames": _frames}
+
+# "Trim a moment" slides: the moment preview's timeline with start and end handles, the Start here / End here
+# buttons, and the keys that work in the preview.
+LEFT_ARROW, RIGHT_ARROW = "M19 12H5M11 6l-6 6 6 6", "M5 12h14M13 6l6 6-6 6"
+def _handle(x, ghost=False):
+    look = "border:4px dashed #6a6a76;background:transparent" if ghost else f"background:{YEL}"
+    return f"<i style='position:absolute;left:calc({x}% - 12px);top:4px;width:24px;height:56px;border-radius:9px;{look}'></i>"
+def _track(a, b, ghost_a=None, ghost_b=None, playhead=None):
+    out = ("<div style='position:relative;height:64px;width:100%'>"
+           "<i style='position:absolute;left:0;right:0;top:25px;height:14px;border-radius:7px;background:#3a3a44'></i>"
+           f"<i style='position:absolute;left:{a}%;width:{b - a}%;top:25px;height:14px;background:{YEL}'></i>")
+    for g in (ghost_a, ghost_b):
+        if g is not None:
+            out += _handle(g, ghost=True)
+    out += _handle(a) + _handle(b)
+    if playhead is not None:
+        out += (f"<i style='position:absolute;left:calc({playhead}% - 3px);top:-6px;width:6px;height:76px;border-radius:3px;background:{PAPER}'></i>")
+    return out + "</div>"
+def _buttons(active):
+    def btn(t, on):
+        look = f"border-color:{YEL};color:{YEL}" if on else "opacity:.45"
+        return f"<span class=cell style='width:auto;padding:10px 30px;font-size:30px;{look}'>{t}</span>"
+    return f"<div class=row style='gap:18px'>{btn('Start here', active == 'start')}{btn('End here', active == 'end')}</div>"
+def _preview():
+    play = ("<div style='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;"
+            "background:rgba(14,14,18,.6);display:flex;align-items:center;justify-content:center'>"
+            f"<svg width=34 height=34 viewBox='0 0 24 24' fill='{PAPER}'><path d='M8 5v14l11-7z'/></svg></div>")
+    frame = ("<div class=wide style='width:100%;height:150px;border-radius:18px;border-width:3px;"
+             f"background:linear-gradient(160deg,#3a3a48,#16161c)'>{play}</div>")
+    return ("<div class=card style='width:100%;padding:26px 30px;display:flex;flex-direction:column;gap:22px'>"
+            f"{frame}{_track(30, 70)}</div>")
+def _scrub():
+    chip = (f"<span class=chip style='position:absolute;left:52%;top:0;transform:translateX(-50%);font-size:28px;padding:6px 22px'>1:12:08</span>")
+    return (f"<div class=card style='width:100%;padding:26px 30px 30px'><div style='position:relative;height:56px'>{chip}</div>"
+            f"{_track(30, 70, playhead=52)}</div>")
+def _start():
+    return ("<div class=card style='width:100%;padding:26px 30px;display:flex;flex-direction:column;gap:26px'>"
+            f"{_track(44, 72, ghost_a=30)}{_buttons('start')}</div>")
+def _end():
+    return ("<div class=card style='width:100%;padding:26px 30px;display:flex;flex-direction:column;gap:26px'>"
+            f"{_track(30, 58, ghost_b=72)}{_buttons('end')}</div>")
+def _keys():
+    def key(inner, w=112):
+        return (f"<span style='width:{w}px;height:112px;flex:none;border-radius:22px;background:{CARD};color:{PAPER};"
+                "border-bottom:9px solid #2e2e38;box-shadow:0 14px 30px rgba(14,14,18,.22);display:flex;align-items:center;"
+                f"justify-content:center;font-family:Montserrat;font-weight:900;font-size:54px'>{inner}</span>")
+    return ("<div class=row style='gap:18px'>" + key("<span style='font-size:38px'>Space</span>", 250) +
+            key(_icon(LEFT_ARROW, PAPER, 52)) + key(_icon(RIGHT_ARROW, PAPER, 52)) + key("[") + key("]") + "</div>")
+TRIM_VISUALS = {"preview": _preview, "scrub": _scrub, "start": _start, "end": _end, "keys": _keys}
 
 # Layout slides: a wide stream picture (with a webcam in the corner) turning into a tall 9:16 frame.
 ARR = "<div class=arr>&rarr;</div>"

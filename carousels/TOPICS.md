@@ -11,4 +11,5 @@ Mark each topic done here when its post is queued.
 - [x] howto-04 — Post while Peaklip is closed (scheduled posts to YouTube Shorts and Instagram Reels; TikTok is posted by hand; PC on or asleep and signed in) (queued 1 Dec, posts 1 Dec 17:30)
 - [x] howto-05 — What makes a clip worth posting (something happens + you react; Smart picks rate Great / Good) (queued 4 Dec, posts 4 Dec 17:30)
 - [x] howto-06 — Your stream stays on your PC (originals untouched, clips need your approval) (queued 7 Dec, posts 7 Dec 17:30)
+- [x] howto-07 — Trim a moment before you make the clip (moment preview: drag the timeline, Start here / End here or the handles, Space / arrows / [ ]) (queued 10 Dec, posts 10 Dec 17:30)
 - Then: new topics from the brief's "What's new" lines and features (never repeat; skip anything admin/tester-only).

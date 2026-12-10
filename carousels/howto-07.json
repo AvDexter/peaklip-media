@@ -1,0 +1,9 @@
+{"id": "howto-07", "slides": [
+ {"kind": "cover", "kicker": "TRIM A MOMENT", "title": "Cut the dead<br>air before you<br>make the clip.", "sub": "Set where a moment<br>starts and ends. 5 steps."},
+ {"kind": "step", "n": 1, "title": "Open the<br>preview", "text": "Watch the moment first.<br>The cut Peaklip picked<br>is a starting point.", "visual": "preview"},
+ {"kind": "step", "n": 2, "title": "Scrub to the<br>good part", "text": "Drag the timeline until<br>you find the second<br>it gets good.", "visual": "scrub"},
+ {"kind": "step", "n": 3, "title": "Set the<br>start", "text": "Click Start here, or drag<br>the start handle.<br>Skip the ramble before it.", "visual": "start"},
+ {"kind": "step", "n": 4, "title": "Set the<br>end", "text": "Click End here, or drag<br>the end handle.<br>Stop when the reaction does.", "visual": "end"},
+ {"kind": "step", "n": 5, "title": "Keys work<br>too", "text": "Prefer the keyboard? Space,<br>the arrow keys, [ and ]<br>work in the preview.", "visual": "keys"},
+ {"kind": "cta", "title": "10 free clips, no card.", "sub": "Link in bio. Windows 10 & 11."}
+]}
